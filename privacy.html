@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn what Metricord records, who can access it, how long data stays and how to make a privacy request.">
+  <title>Privacy Policy | Metricord</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="./">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M3 19V13 M9.5 25V7 M16 20V12 M22.5 28V4 M29 19V13"
+              fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      Metricord
+    </a>
+    <nav aria-label="Main">
+      <a href="./">Home</a>
+      <a href="privacy.html" aria-current="page">Privacy Policy</a>
+    </nav>
+  </header>
+  <main id="main" class="policy">
+    <h1>Privacy Policy</h1>
+    <dl class="details">
+      <div><dt>Effective date</dt><dd><time datetime="2026-12-28">28.12.2026</time></dd></div>
+      <div><dt>Operator</dt><dd>Jere Laine</dd></div>
+      <div><dt>Private contact</dt><dd>Discord — pingucci</dd></div>
+    </dl>
+    <div class="reading">
+      <aside aria-label="Policy sections">
+        <p class="label">On this page</p>
+        <a href="#records">What Metricord records when running</a>
+        <a href="#pilot">Limited message pilot</a>
+        <a href="#sharing">Access and sharing</a>
+        <a href="#retention">How long data stays and what gets deleted</a>
+        <a href="#requests">Your choices and rights</a>
+        <a href="#future">Possible future features</a>
+      </aside>
+      <article aria-label="Metricord Privacy Policy">
+        <p>Metricord measures activity in an authorized Discord server. Only the project owner may access its analytics.</p>
+        <h2 id="records">What Metricord records when running</h2>
+        <ul>
+          <li><strong>Voice participation.</strong> Metricord records joins, moves, departures and who is connected when it starts or reconnects. Records include server, channel and user IDs, available names, timestamps and session durations. The owner can view individual voice totals and rankings. Metricord does not record audio.</li>
+          <li><strong>Name changes.</strong> The owner can track an account's name history through server and user IDs, usernames, previous and new display names, and timestamps.</li>
+          <li><strong>Service operation.</strong> Connection and delivery times, event IDs, sequence numbers and digital fingerprints help detect gaps, retry deliveries and prevent duplicates.</li>
+        </ul>
+        <h2 id="pilot">Limited message pilot</h2>
+        <p>During announced pilots, Metricord can store eligible messages from <strong>anyone posting in #general</strong>, including bots. Message collection is limited to these pilots. Metricord is not intended to collect sensitive personal information, but messages may contain it. Please avoid sharing sensitive details about yourself or others.</p>
+        <p>Other channels (including <strong>#music-bot</strong>), direct messages, threads, webhooks and system messages are excluded. Discord may deliver events from other visible channels into the bot's memory. Metricord filters them before saving messages to its queue or database. It does not retrieve message history or download attachments.</p>
+        <ul>
+          <li><strong>Full text</strong>, including links, mentions, formatting and line breaks, lets the owner verify delivery, edits and deletion. The main database keeps only the latest known text.</li>
+          <li><strong>Message details</strong> include available server, channel, message and author IDs, reply references, message type, bot status and timestamps. Metricord counts messages by channel, date, hour and author type. Human activity counts exclude bots by default. Message analytics do not display text.</li>
+        </ul>
+        <h2 id="sharing">Access and sharing</h2>
+        <p>Discord supplies events through its API and processes data under its <a href="https://discord.com/privacy" rel="noreferrer">Privacy Policy</a>. Metricord's collector, delivery queue, API and database run on the owner's computer. The owner can inspect stored records for testing and deletion requests. Metricord does not send collected data to external analytics, advertising or AI services.</p>
+        <h2 id="retention">How long data stays and what gets deleted</h2>
+        <p><strong>Retention targets.</strong> Message text and metadata each have a configurable target of <strong>24 calendar months</strong> from original creation. Edits and retries do not restart the clock. If the timestamp is missing, Metricord uses a validated Discord message ID where possible. Unresolved dates require manual review.</p>
+        <p><strong>Automatic expiry is in dry-run mode.</strong> It reports how many records are eligible for removal without deleting them. Meeting the targets requires manual action. Voice records, name histories, delivery receipts and deletion markers have no fixed automatic expiry.</p>
+        <p><strong>Message deletion.</strong> When Metricord processes a Discord deletion event, it removes the message's stored text and author details. It keeps minimal identifiers and a removal time to prevent delayed events from restoring the message. Metricord may miss deletions while offline.</p>
+        <p><strong>Pending copies and backups.</strong> Earlier text can remain in the queue until delivery is resolved. If permissions change, queued text may pass through the local API, which can discard the event or keep only permitted details. A discard receipt contains no message text. Deleted data may remain in database files, recovery logs and backups. The backup retention target is 30 days, with manual deletion.</p>
+        <h2 id="requests">Your choices and rights</h2>
+        <p>Contact the owner privately to request access, correction or deletion. Include your Discord user ID, server and any relevant channel or message IDs. You do not need to copy message text. The owner may verify your account and review stored records and pending deliveries. Removing data from Metricord does not delete it from Discord.</p>
+        <p>Where applicable, you may also request restricted processing or a portable copy of your data, object to processing, or complain to a data protection authority. If processing relies on consent, you may withdraw it at any time. Withdrawal does not affect the lawfulness of earlier processing.</p>
+        <h2 id="future">Possible future features</h2>
+        <p>A dashboard, annual reports, message search and vocabulary analysis are possible future features only.</p>
+      </article>
+    </div>
+  </main>
+  <footer>
+    <span>Metricord</span>
+    <a href="privacy.html#requests">Data requests <span aria-hidden="true">&nearr;</span></a>
+  </footer>
+</body>
+</html>
