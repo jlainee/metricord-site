@@ -25,7 +25,7 @@
   <main id="main" class="policy">
     <h1>Privacy Policy</h1>
     <dl class="details">
-      <div><dt>Effective date</dt><dd><time datetime="2026-12-28">28.12.2026</time></dd></div>
+      <div><dt>Effective date</dt><dd><time datetime="2026-12-30">30.12.2026</time></dd></div>
       <div><dt>Operator</dt><dd>Jere Laine</dd></div>
       <div><dt>Private contact</dt><dd>Discord — pingucci</dd></div>
     </dl>
@@ -33,7 +33,8 @@
       <aside aria-label="Policy sections">
         <p class="label">On this page</p>
         <a href="#records">What Metricord records when running</a>
-        <a href="#pilot">Limited message pilot</a>
+        <a href="#pilot">Live message pilots</a>
+        <a href="#history">Historical messages</a>
         <a href="#sharing">Access and sharing</a>
         <a href="#retention">How long data stays and what gets deleted</a>
         <a href="#requests">Your choices and rights</a>
@@ -47,22 +48,26 @@
           <li><strong>Name changes.</strong> The owner can track an account's name history through server and user IDs, usernames, previous and new display names, and timestamps.</li>
           <li><strong>Service operation.</strong> Connection and delivery times, event IDs, sequence numbers and digital fingerprints help detect gaps, retry deliveries and prevent duplicates.</li>
         </ul>
-        <h2 id="pilot">Limited message pilot</h2>
-        <p>During announced pilots, Metricord can store eligible messages from <strong>anyone posting in #general</strong>, including bots. Message collection is limited to these pilots. Metricord is not intended to collect sensitive personal information, but messages may contain it. Please avoid sharing sensitive details about yourself or others.</p>
-        <p>Other channels (including <strong>#music-bot</strong>), direct messages, threads, webhooks and system messages are excluded. Discord may deliver events from other visible channels into the bot's memory. Metricord filters them before saving messages to its queue or database. It does not retrieve message history or download attachments.</p>
+        <h2 id="pilot">Live message pilots</h2>
+        <p>During announced live tests in <strong>#general</strong>, Metricord can record messages from people and bots to check delivery, edits and deletion. Discord may send events from other visible channels into memory. Metricord filters them before writing to its queue or database.</p>
+        <h2 id="history">Historical messages</h2>
+        <p>The <strong>one-time import of up to 24 calendar months of message history</strong> covers 27 selected text channels in one server. This includes 23 channels with restricted access, including an age-restricted channel. Messages you posted before this notice may be included even if you have left the server. You can ask the operator privately whether a channel you used is included.</p>
+        <p>The time window ends when the import begins. Metricord requests messages still available through Discord's API. The import does not enable continuous monitoring. It cannot recover messages already deleted from Discord or earlier versions of edits.</p>
         <ul>
-          <li><strong>Full text</strong>, including links, mentions, formatting and line breaks, lets the owner verify delivery, edits and deletion. The main database keeps only the latest known text.</li>
-          <li><strong>Message details</strong> include available server, channel, message and author IDs, reply references, message type, bot status and timestamps. Metricord counts messages by channel, date, hour and author type. Human activity counts exclude bots by default. Message analytics do not display text.</li>
+          <li><strong>Message details.</strong> Metricord stores server, channel, message and author IDs, message type, bot status, eligible same-channel reply references, creation time and the latest available edit time. It uses these details to measure activity by channel, date, hour and author type and to avoid counting the same message twice. Human activity counts exclude bots by default.</li>
+          <li><strong>Full text.</strong> Metricord stores the latest available text, including formatting, line breaks, links, mentions and custom emoji references. The owner checks that imported text matches what Discord supplied. Message activity reports do not display the text. Metricord does not seek sensitive personal information, but messages may contain it.</li>
+          <li><strong>Exclusions.</strong> Six channels, including #music-bot, are excluded. The import also excludes direct messages, threads, webhooks and system messages. Discord may return older messages or excluded message types in the same response. Metricord filters them in memory. It does not download attachment files or store attachment names, links or counts as attachment data.</li>
         </ul>
         <h2 id="sharing">Access and sharing</h2>
-        <p>Discord supplies events through its API and processes data under its <a href="https://discord.com/privacy" rel="noreferrer">Privacy Policy</a>. Metricord's collector, delivery queue, API and database run on the owner's computer. The owner can inspect stored records for testing and deletion requests. Metricord does not send collected data to external analytics, advertising or AI services.</p>
+        <p>Discord supplies live events and historical messages through its API and processes data under its <a href="https://discord.com/privacy" rel="noreferrer">Privacy Policy</a>. Metricord's collector, delivery queue, API and database run on the owner's computer. The owner can inspect stored records, including text from restricted channels, for verification and privacy requests. The historical import sends eligible messages directly to the local API without using the live delivery queue. Metricord does not send collected data to external analytics, advertising or AI services.</p>
         <h2 id="retention">How long data stays and what gets deleted</h2>
-        <p><strong>Retention targets.</strong> Message text and metadata each have a configurable target of <strong>24 calendar months</strong> from original creation. Edits and retries do not restart the clock. If the timestamp is missing, Metricord uses a validated Discord message ID where possible. Unresolved dates require manual review.</p>
+        <p><strong>Retention targets.</strong> Message text and metadata each have a configurable target of <strong>24 calendar months</strong> from original creation. Edits and retries do not restart the clock. If the timestamp is missing, Metricord uses a validated Discord message ID where possible. Unresolved dates require manual review. The import skips messages already past the retention limit when processed.</p>
         <p><strong>Automatic expiry is in dry-run mode.</strong> It reports how many records are eligible for removal without deleting them. Meeting the targets requires manual action. Voice records, name histories, delivery receipts and deletion markers have no fixed automatic expiry.</p>
-        <p><strong>Message deletion.</strong> When Metricord processes a Discord deletion event, it removes the message's stored text and author details. It keeps minimal identifiers and a removal time to prevent delayed events from restoring the message. Metricord may miss deletions while offline.</p>
+        <p><strong>Message deletion.</strong> When Metricord processes a Discord deletion event, it removes the message's stored text and author details. It keeps minimal identifiers and a removal time to prevent delayed events from restoring the message. Metricord may miss edits and deletions while offline. Deleting a message in Discord after import may leave a copy in Metricord. Please contact the operator for removal.</p>
+        <p><strong>Preventing reimport.</strong> The operator keeps encrypted recovery files with minimal message and channel IDs and, where needed, user, channel or server IDs and a cutoff date or ongoing exclusion. These records help enforce deletion requests after a retry or backup restoration. They contain no message text and are not used for analytics.</p>
         <p><strong>Pending copies and backups.</strong> Earlier text can remain in the queue until delivery is resolved. If permissions change, queued text may pass through the local API, which can discard the event or keep only permitted details. A discard receipt contains no message text. Deleted data may remain in database files, recovery logs and backups. The backup retention target is 30 days, with manual deletion.</p>
         <h2 id="requests">Your choices and rights</h2>
-        <p>Contact the owner privately to request access, correction or deletion. Include your Discord user ID, server and any relevant channel or message IDs. You do not need to copy message text. The owner may verify your account and review stored records and pending deliveries. Removing data from Metricord does not delete it from Discord.</p>
+        <p>Contact Jere Laine privately on Discord at <strong>pingucci</strong> to request access, correction or deletion. Include your Discord user ID, server and any relevant channel or message IDs. You do not need to copy message text. The owner may verify your account and review stored records and pending deliveries. Removing data from Metricord does not delete it from Discord.</p>
         <p>Where applicable, you may also request restricted processing or a portable copy of your data, object to processing, or complain to a data protection authority. If processing relies on consent, you may withdraw it at any time. Withdrawal does not affect the lawfulness of earlier processing.</p>
         <h2 id="future">Possible future features</h2>
         <p>A dashboard, annual reports, message search and vocabulary analysis are possible future features only.</p>
